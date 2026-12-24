@@ -152,6 +152,8 @@ jobs:
   deploy:
     name: deploy
     needs: publish
+    # The implicit success() also covers collect, so one failed runner would skip this job.
+    if: ${{ !cancelled() && needs.publish.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
