@@ -16,9 +16,9 @@ Commits come from `skills-lock.json`. None of the three skill directories ships 
 
 | Package | Version | Licence | Copyright |
 | --- | --- | --- | --- |
-| `@fontsource-variable/hepta-slab` | 5.3.0 | SIL OFL 1.1 | Copyright 2018 The Hepta Slab Project Authors |
-| `@fontsource-variable/public-sans` | 5.3.0 | SIL OFL 1.1 | Copyright 2015 The Public Sans Project Authors |
-| `@fontsource/ibm-plex-mono` | 5.3.0 | SIL OFL 1.1 | Copyright 2017 IBM Corp. |
+| `@fontsource-variable/hepta-slab` | 5.3.1 | SIL OFL 1.1 | Copyright 2018 The Hepta Slab Project Authors |
+| `@fontsource-variable/public-sans` | 5.3.1 | SIL OFL 1.1 | Copyright 2015 The Public Sans Project Authors |
+| `@fontsource/ibm-plex-mono` | 5.3.2 | SIL OFL 1.1 | Copyright 2017 IBM Corp. |
 
 ## Bundled npm packages (production dependency tree)
 
@@ -36,12 +36,12 @@ Direct dependencies are listed first. Transitive packages are included because V
 | `d3-contour` | 4.0.3 | ISC | Copyright 2012-2026 Mike Bostock | yes |
 | `d3-interpolate` | 3.0.2 | ISC | Copyright 2010-2026 Mike Bostock | yes |
 | `d3-sankey` | 0.12.3 | BSD-3-Clause | Copyright 2015, Mike Bostock | yes |
-| `three` | 0.187.0 | MIT | Copyright © 2010-2026 three.js authors | yes |
+| `three` | 0.188.0 | MIT | Copyright © 2010-2026 three.js authors | yes |
 | `topojson-client` | 3.1.0 | ISC | Copyright 2012-2019 Michael Bostock | yes |
 | `world-atlas` | 2.0.2 | ISC | Copyright 2013-2019 Michael Bostock (map data: Natural Earth, public domain) | yes |
-| `@fontsource-variable/hepta-slab` | 5.3.0 | OFL-1.1 | see fonts table | yes |
-| `@fontsource-variable/public-sans` | 5.3.0 | OFL-1.1 | see fonts table | yes |
-| `@fontsource/ibm-plex-mono` | 5.3.0 | OFL-1.1 | see fonts table | yes |
+| `@fontsource-variable/hepta-slab` | 5.3.1 | OFL-1.1 | see fonts table | yes |
+| `@fontsource-variable/public-sans` | 5.3.1 | OFL-1.1 | see fonts table | yes |
+| `@fontsource/ibm-plex-mono` | 5.3.2 | OFL-1.1 | see fonts table | yes |
 | `commander` | 2.20.3 | MIT | Copyright (c) 2011 TJ Holowaychuk | no (topojson-client) |
 | `d3-color` | 3.1.1 | ISC | Copyright 2010-2026 Mike Bostock | no (d3-interpolate, d3-scale) |
 | `d3-format` | 3.1.3 | ISC | Copyright 2010-2026 Mike Bostock | no (d3-scale, d3-axis) |
@@ -66,12 +66,12 @@ omitted.
 
 | Package | Version | Licence | Used for |
 | --- | --- | --- | --- |
-| `vite` | 8.3.8 | MIT | site build and preview |
-| `typescript` | 7.0.2 | Apache-2.0 | type checking |
-| `vitest` | 5.1.1 | MIT | unit and integration tests |
+| `vite` | 8.4.6 | MIT | site build and preview |
+| `typescript` | 7.1.2 | Apache-2.0 | type checking |
+| `vitest` | 5.1.2 | MIT | unit and integration tests |
 | `happy-dom` | 21.0.4 | MIT | the DOM for chart unit tests (`tests/unit/charts.test.ts`) |
-| `@playwright/test`, `playwright` | 1.65.1 | Apache-2.0 | end-to-end tests and the screenshot gallery |
-| `@axe-core/playwright` | 4.14.0 | MPL-2.0 | accessibility checks in the end-to-end tests |
+| `@playwright/test`, `playwright` | 1.66.1 | Apache-2.0 | end-to-end tests and the screenshot gallery |
+| `@axe-core/playwright` | 4.14.1 | MPL-2.0 | accessibility checks in the end-to-end tests |
 | `axe-core` | 4.14.1 | MPL-2.0 | the rule engine behind `@axe-core/playwright` |
 
 The two MPL-2.0 packages are used unmodified from npm at test time only. Their source is available from
