@@ -10,6 +10,7 @@ import { buildRollups, writeRollups } from '../aggregator/src/rollup.ts';
 import { loadCoords } from '../aggregator/src/cli.ts';
 
 export const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+// Vite 8.4 allows one build or preview per project. Fixtures run in parallel with their own --outDir, so they pass --bypass-lock.
 const VITE = join(REPO, 'node_modules', 'vite', 'bin', 'vite.js');
 const SEED = 7;
 const START = '2026-01-05';
@@ -41,7 +42,7 @@ export function rollupsFor(name: string): string {
 
 // Static build of the site over `rollupsDir`, written to `outDir`. Absolute paths only: vite resolves relative ones against site/.
 export function buildFixture(rollupsDir: string, outDir: string): void {
-  const res = spawnSync(process.execPath, [VITE, 'build', '--config', join(REPO, 'site', 'vite.config.ts'), '--outDir', outDir, '--emptyOutDir'], {
+  const res = spawnSync(process.execPath, [VITE, 'build', '--config', join(REPO, 'site', 'vite.config.ts'), '--outDir', outDir, '--emptyOutDir', '--bypass-lock'], {
     cwd: REPO,
     env: { ...process.env, RUNNER_ATLAS_ROLLUPS_DIR: rollupsDir },
     stdio: ['ignore', 'ignore', 'inherit'],
@@ -51,7 +52,7 @@ export function buildFixture(rollupsDir: string, outDir: string): void {
 
 // `vite preview` of a prebuilt dist on 127.0.0.1:port. The caller kills the returned child.
 export function startPreview(outDir: string, port: number, stdio: 'inherit' | 'ignore' = 'ignore'): ChildProcess {
-  return spawn(process.execPath, [VITE, 'preview', '--config', join(REPO, 'site', 'vite.config.ts'), '--outDir', outDir, '--host', '127.0.0.1', '--port', String(port), '--strictPort'], {
+  return spawn(process.execPath, [VITE, 'preview', '--config', join(REPO, 'site', 'vite.config.ts'), '--outDir', outDir, '--host', '127.0.0.1', '--port', String(port), '--strictPort', '--bypass-lock'], {
     cwd: REPO,
     stdio: ['ignore', stdio, stdio],
   });
